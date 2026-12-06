@@ -1,42 +1,61 @@
 # Islamic Art Visual Similarity Search
 
-An AI-assisted visual similarity research project for Islamic artworks. The current research notebook searches six museum collection sources and compares indexed images with DINOv2, with an auxiliary OpenCLIP stage for exploratory ornament-region labeling.
+An AI-assisted visual-similarity research application for Islamic artworks from six museum collection sources. The original research notebook is preserved in notebooks/MAC_DINOv2_Islamic_Only_6_Museums_Kaggle.ipynb.
 
-## Museum sources
+## Application foundation
 
-- The Metropolitan Museum of Art
-- Art Institute of Chicago
-- Cleveland Museum of Art
-- Smithsonian Open Access
-- Harvard Art Museums
-- Rijksmuseum
+- Streamlit interface for uploading a query artwork image.
+- Pretrained DINOv2 ViT-B/14 feature extraction.
+- Global and 4×4 pooled-local visual representations.
+- Notebook ranking formula: 60% global cosine similarity + 40% symmetric local similarity.
+- Ranked results table, museum filter, museum-record links, and CSV export.
 
-## Research pipeline
+The interface searches a prebuilt feature index. It does not re-download museum images or rebuild all feature vectors each time a visitor opens the app.
 
-1. Collect Islamic-art object metadata and available image records from the six sources.
-2. Cache accessible images and extract pretrained DINOv2 ViT-B/14 features.
-3. Represent each image using a global feature and a set of pooled local patch features.
-4. Rank query-image matches using the combined global/local similarity score.
-5. Optionally analyze overlapping image regions: OpenCLIP suggests broad motif labels, while DINOv2 compares regions assigned to matching labels.
+## Museum sources in the research notebook
 
-The similarity values are ranking scores, not probabilities or proof of common authorship, workshop, template, or historical origin. OpenCLIP motif labels are exploratory suggestions and require expert review.
+1. The Metropolitan Museum of Art
+2. Art Institute of Chicago
+3. Cleveland Museum of Art
+4. Smithsonian Open Access
+5. Harvard Art Museums
+6. Rijksmuseum
 
-## Research notebook
+## Required search index
 
-The original Kaggle notebook is preserved at:
+Prepare the index using the Kaggle research notebook, then package it with:
 
-`notebooks/MAC_DINOv2_Islamic_Only_6_Museums_Kaggle.ipynb`
+```bash
+python scripts/package_index.py --source /kaggle/working/MAC_DINOv2_Islamic_Only --output ./data/index
+```
 
-It is the research baseline. The Streamlit interface and deployment configuration are the next development stage; the notebook is not itself the deployed web application.
+The output must have this layout:
 
-## API credentials
+```text
+data/index/
+├── islamic_museum_metadata.csv
+└── features/
+    ├── <uid>.npz
+    └── ...
+```
 
-The notebook uses Smithsonian and Harvard API credentials. Keep real keys private. Do not commit real keys, `.env` files, or `.streamlit/secrets.toml` to this public repository. The notebook currently contains placeholders only; supply credentials privately in your execution environment.
+Each feature file contains global_vector and local_vectors, matching the arrays generated in the notebook. The metadata CSV must include uid, museum, title, category, image_url, and object_url. The exporter clears Kaggle-only image_path values because the app does not need the original cached images for DINOv2 global/local search.
 
-## Data and model files
+Large generated feature files and museum image caches are not committed to this repository. A public deployment will need the prepared index in storage accessible to the app before searches can run for visitors. The Streamlit interface currently implements the DINOv2 visual-search stage; the notebook's separate OpenCLIP-assisted ornament analysis is retained in the research notebook and is not yet part of the web interface.
 
-Museum images, generated feature arrays, checkpoints, and other large runtime data are not committed to this repository. Keep them in an appropriate storage location and configure the application to read the prepared index.
+## Run locally
 
-## Scope and coverage
+```bash
+python -m pip install -r requirements.txt
+streamlit run app.py
+```
 
-The system can compare records returned by the configured museum APIs and available under their access and image-rights conditions. This should not be interpreted as a complete inventory of every object physically held by each museum.
+On first search, the app downloads the pretrained DINOv2 model through PyTorch Hub. CPU execution is supported but may be slower than GPU execution.
+
+## Interpretation and coverage
+
+Similarity scores are ranking scores, not probabilities. They do not establish shared authorship, workshop, template, or historical origin. OpenCLIP ornament labels in the notebook are zero-shot suggestions requiring expert review. Search coverage is limited to records returned by the configured museum APIs and images available under their access and rights conditions.
+
+## Credentials
+
+Real Smithsonian and Harvard API keys must never be committed to this public repository. Use private environment variables or the execution platform's secrets manager when running the collection notebook. The deployed DINOv2 search interface reads the prepared index and does not require those museum API keys.
