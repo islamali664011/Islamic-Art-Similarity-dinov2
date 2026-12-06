@@ -9,6 +9,8 @@ from src.dinov2_engine import embed_query_image, load_dinov2_model
 from src.index_loader import ensure_index
 from src.similarity_search import load_metadata, search_similar_artworks
 
+st.set_page_config(page_title="Islamic Art Visual Similarity Search", page_icon="🏺", layout="wide")
+
 ROOT_DIR = Path(__file__).resolve().parent
 INDEX_DIR = Path(os.getenv("ISLAMIC_ART_INDEX_DIR", ROOT_DIR / "data" / "index"))
 if not (INDEX_DIR / "islamic_museum_metadata.csv").is_file():
@@ -20,7 +22,6 @@ if not (INDEX_DIR / "islamic_museum_metadata.csv").is_file():
 METADATA_PATH = INDEX_DIR / "islamic_museum_metadata.csv"
 FEATURE_DIR = INDEX_DIR / "features"
 
-st.set_page_config(page_title="Islamic Art Visual Similarity Search", page_icon="🏺", layout="wide")
 st.title("Islamic Art Visual Similarity Search")
 st.write("ابحث عن القطع الفنية الإسلامية المتشابهة بصريًا عبر مجموعات المتاحف الستة، باستخدام DINOv2 للخصائص العامة والمحلية للصورة.")
 st.caption("درجات التشابه مخصصة لترتيب النتائج وليست احتمالات أو إثباتًا لوحدة القالب أو الورشة أو الأصل التاريخي.")
