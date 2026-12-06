@@ -6,10 +6,17 @@ import pandas as pd
 import streamlit as st
 from PIL import Image
 from src.dinov2_engine import embed_query_image, load_dinov2_model
+from src.index_loader import ensure_index
 from src.similarity_search import load_metadata, search_similar_artworks
 
 ROOT_DIR = Path(__file__).resolve().parent
 INDEX_DIR = Path(os.getenv("ISLAMIC_ART_INDEX_DIR", ROOT_DIR / "data" / "index"))
+if not (INDEX_DIR / "islamic_museum_metadata.csv").is_file():
+    try:
+        INDEX_DIR = ensure_index()
+    except Exception as exc:
+        st.error(f"تعذر تجهيز فهرس البحث من GitHub: {exc}")
+        st.stop()
 METADATA_PATH = INDEX_DIR / "islamic_museum_metadata.csv"
 FEATURE_DIR = INDEX_DIR / "features"
 
