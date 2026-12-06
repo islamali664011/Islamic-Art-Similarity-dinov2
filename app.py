@@ -2,17 +2,25 @@ from __future__ import annotations
 import io
 import os
 from pathlib import Path
-import pandas as pd
 import streamlit as st
-from PIL import Image
-from src.index_loader import ensure_index
-from src.similarity_search import load_metadata, search_similar_artworks
 
 st.set_page_config(page_title="Islamic Art Visual Similarity Search", page_icon="🏺", layout="wide")
 
 st.title("Islamic Art Visual Similarity Search")
 st.write("ابحث عن القطع الفنية الإسلامية المتشابهة بصريًا عبر مجموعات المتاحف الستة، باستخدام DINOv2 للخصائص العامة والمحلية للصورة.")
 st.caption("درجات التشابه مخصصة لترتيب النتائج وليست احتمالات أو إثباتًا لوحدة القالب أو الورشة أو الأصل التاريخي.")
+
+# Render a visible page before importing optional/heavier application dependencies.
+st.caption("حالة التطبيق: بدأت الواجهة بنجاح.")
+
+try:
+    import pandas as pd
+    from PIL import Image
+except Exception as exc:
+    st.error("تعذر تحميل مكتبات الواجهة المطلوبة.")
+    st.exception(exc)
+    st.stop()
+
 
 ROOT_DIR = Path(__file__).resolve().parent
 INDEX_DIR = Path(os.getenv("ISLAMIC_ART_INDEX_DIR", ROOT_DIR / "data" / "index"))
@@ -25,6 +33,7 @@ if not METADATA_PATH.is_file() or not FEATURE_DIR.is_dir():
     st.write("حجم ملف قاعدة البيانات المضغوط نحو 114 ميجابايت، وسيتم تنزيله وفك ضغطه عند طلبك فقط.")
     if st.button("تحميل وتجهيز قاعدة بيانات البحث", type="primary"):
         try:
+            from src.index_loader import ensure_index
             with st.spinner("جارٍ تنزيل قاعدة البيانات وفك ضغطها. قد تستغرق العملية عدة دقائق..."):
                 INDEX_DIR = ensure_index()
             st.success("اكتمل تجهيز قاعدة البيانات.")
@@ -46,6 +55,7 @@ if not METADATA_PATH.is_file() or not FEATURE_DIR.is_dir():
     st.stop()
 
 try:
+    from src.similarity_search import load_metadata, search_similar_artworks
     metadata = get_index_metadata(str(METADATA_PATH), METADATA_PATH.stat().st_mtime)
 except Exception as exc:
     st.error(f"تعذر قراءة فهرس البيانات: {exc}")
