@@ -27,10 +27,6 @@ FEATURE_DIR = INDEX_DIR / "features"
 
 
 
-@st.cache_resource(show_spinner="تحميل نموذج DINOv2 لأول مرة...")
-def get_model():
-    return load_dinov2_model()
-
 @st.cache_data(show_spinner=False)
 def get_index_metadata(path_text: str, modified_time: float) -> pd.DataFrame:
     return load_metadata(Path(path_text))
