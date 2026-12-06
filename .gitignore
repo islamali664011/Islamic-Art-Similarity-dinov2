@@ -221,3 +221,21 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Python runtime
+__pycache__/
+*.py[cod]
+
+# Generated research index and cached museum images (keep out of public Git)
+data/index/
+data/images/
+*.npz
+*.pt
+*.pth
+*.safetensors
+
+# Local secrets
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
