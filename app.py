@@ -23,7 +23,8 @@ except Exception as exc:
 
 
 ROOT_DIR = Path(__file__).resolve().parent
-INDEX_DIR = Path(os.getenv("ISLAMIC_ART_INDEX_DIR", ROOT_DIR / "data" / "index"))
+DEFAULT_CACHE_DIR = Path(os.getenv("STREAMLIT_CACHE_DIR", "/tmp/islamic_art_similarity"))
+INDEX_DIR = Path(os.getenv("ISLAMIC_ART_INDEX_DIR", DEFAULT_CACHE_DIR / "index"))
 METADATA_PATH = INDEX_DIR / "islamic_museum_metadata.csv"
 FEATURE_DIR = INDEX_DIR / "features"
 
@@ -47,12 +48,6 @@ if not METADATA_PATH.is_file() or not FEATURE_DIR.is_dir():
 @st.cache_data(show_spinner=False)
 def get_index_metadata(path_text: str, modified_time: float) -> pd.DataFrame:
     return load_metadata(Path(path_text))
-
-if not METADATA_PATH.is_file() or not FEATURE_DIR.is_dir():
-    st.warning("فهرس البحث لم يُضف إلى بيئة التطبيق بعد.")
-    st.markdown("يحتاج التطبيق إلى ملف البيانات الوصفية islamic_museum_metadata.csv ومجلد features الذي يحتوي على ملفات DINOv2 بصيغة <uid>.npz. تُجهّز هذه الملفات من مخرجات Notebook على Kaggle. لا تُرفع صور المتاحف أو أوزان النماذج الثقيلة إلى مستودع GitHub.")
-    st.code("data/index/islamic_museum_metadata.csv\ndata/index/features/<uid>.npz")
-    st.stop()
 
 try:
     from src.similarity_search import load_metadata, search_similar_artworks
