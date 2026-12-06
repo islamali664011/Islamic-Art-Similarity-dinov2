@@ -10,7 +10,7 @@ REPO = "islamali664011/Islamic-Art-Similarity-dinov2"
 ARCHIVE_URL = f"https://media.githubusercontent.com/media/{REPO}/main/data/islamic_art_index.zip"
 CACHE_DIR = Path(os.getenv("STREAMLIT_CACHE_DIR", "/tmp/islamic_art_similarity"))
 ARCHIVE_PATH = CACHE_DIR / "islamic_art_index.zip"
-INDEX_DIR = CACHE_DIR / "index"
+INDEX_DIR = Path(os.getenv("ISLAMIC_ART_INDEX_DIR", CACHE_DIR / "index"))
 
 def _find_index(root: Path) -> Path:
     candidates = [root, *[p for p in root.rglob("*") if p.is_dir() and p.name.lower() in {"mac_dinov2_islamic_only", "index"}]]
