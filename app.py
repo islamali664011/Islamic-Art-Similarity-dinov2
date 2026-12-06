@@ -16,14 +16,22 @@ st.caption("درجات التشابه مخصصة لترتيب النتائج و�
 
 ROOT_DIR = Path(__file__).resolve().parent
 INDEX_DIR = Path(os.getenv("ISLAMIC_ART_INDEX_DIR", ROOT_DIR / "data" / "index"))
-if not (INDEX_DIR / "islamic_museum_metadata.csv").is_file():
-    try:
-        INDEX_DIR = ensure_index()
-    except Exception as exc:
-        st.error(f"تعذر تجهيز فهرس البحث من GitHub: {exc}")
-        st.stop()
 METADATA_PATH = INDEX_DIR / "islamic_museum_metadata.csv"
 FEATURE_DIR = INDEX_DIR / "features"
+
+# Do not download or extract the 114 MB index during the initial page render.
+if not METADATA_PATH.is_file() or not FEATURE_DIR.is_dir():
+    st.info("واجهة التطبيق جاهزة. يلزم تجهيز قاعدة بيانات القطع الفنية قبل إجراء البحث لأول مرة.")
+    st.write("حجم ملف قاعدة البيانات المضغوط نحو 114 ميجابايت، وسيتم تنزيله وفك ضغطه عند طلبك فقط.")
+    if st.button("تحميل وتجهيز قاعدة بيانات البحث", type="primary"):
+        try:
+            with st.spinner("جارٍ تنزيل قاعدة البيانات وفك ضغطها. قد تستغرق العملية عدة دقائق..."):
+                INDEX_DIR = ensure_index()
+            st.success("اكتمل تجهيز قاعدة البيانات.")
+            st.rerun()
+        except Exception as exc:
+            st.error(f"تعذر تجهيز فهرس البحث: {type(exc).__name__}: {exc}")
+    st.stop()
 
 
 
