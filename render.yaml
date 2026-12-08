@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: mirath-islamic-art
+    runtime: docker
+    plan: starter
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    disk:
+      name: mirath-data
+      mountPath: /var/data
+      sizeGB: 2
+    envVars:
+      - key: PYTHONUNBUFFERED
+        value: "1"
+      - key: TORCH_HOME
+        value: /var/data/torch
+      - key: ISLAMIC_ART_INDEX_DIR
+        value: /var/data/index
+      - key: MIRATH_MAX_UPLOAD_MB
+        value: "12"

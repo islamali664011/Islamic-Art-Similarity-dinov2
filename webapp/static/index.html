@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102f32">
+  <meta name="description" content="Discover visual connections across Islamic art collections from six world-class museums, powered by DINOv2.">
+  <title>MIRATH — Discover the visual language of Islamic art</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <link rel="stylesheet" href="/assets/extras.css">
+</head>
+<body>
+  <div class="site-noise" aria-hidden="true"></div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top" aria-label="MIRATH home">
+        <span class="brand-symbol" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none">
+            <path d="M24 3.5 29.4 14l11.1-3.1L37.4 22 46 29l-11 3-2.1 11.2L24 35.5l-8.9 7.7L13 32l-11-3 8.6-7-3.1-11.1L18.6 14 24 3.5Z" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M24 12.5 29 19l7.5 5-7.5 5-5 6.5-5-6.5-7.5-5 7.5-5 5-6.5Z" fill="currentColor" opacity=".28"/>
+            <circle cx="24" cy="24" r="4.2" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand-copy">
+          <strong>MIRATH</strong>
+          <small>ISLAMIC ART INTELLIGENCE</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#discover" data-i18n="navDiscover">Discover</a>
+        <a href="#approach" data-i18n="navApproach">Our approach</a>
+        <a href="#collections" data-i18n="navCollections">Collections</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <button class="language-toggle" id="language-toggle" type="button" aria-label="Switch language">AR</button>
+        <a class="nav-cta" href="#discover"><span data-i18n="navStart">Start exploring</span><span aria-hidden="true">↗</span></a>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-pattern" aria-hidden="true"></div>
+      <div class="hero-grid page-shell">
+        <div class="hero-copy">
+          <div class="eyebrow eyebrow-light"><span class="eyebrow-dot"></span><span data-i18n="heroEyebrow">A NEW LENS ON ISLAMIC ART</span></div>
+          <h1 data-i18n-html="heroTitle">See the art<br><em>behind the art.</em></h1>
+          <p class="hero-description" data-i18n="heroDescription">Discover visual connections across centuries of Islamic creativity. One image can open a world of related objects, patterns and cultural conversations.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#discover"><span data-i18n="heroButton">Explore the collection</span><span class="button-arrow" aria-hidden="true">↗</span></a>
+            <a class="text-link text-link-light" href="#approach"><span data-i18n="heroLink">How it works</span><span aria-hidden="true">↓</span></a>
+          </div>
+          <div class="hero-footnote"><span class="pulse-ring"></span><span data-i18n="heroFootnote">AI-powered visual research · Curated from six museum collections</span></div>
+        </div>
+
+        <div class="hero-visual" aria-label="Abstract geometric artwork inspired by Islamic design">
+          <div class="visual-orbit orbit-one"></div>
+          <div class="visual-orbit orbit-two"></div>
+          <div class="visual-panel panel-back">
+            <div class="panel-grid"></div>
+            <div class="panel-stamp">GEOMETRY<br>IN MOTION</div>
+          </div>
+          <div class="visual-panel panel-front">
+            <svg class="hero-geometry" viewBox="0 0 460 500" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="goldLine" x1="55" y1="45" x2="410" y2="445" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#E7C887"/>
+                  <stop offset=".52" stop-color="#B98743"/>
+                  <stop offset="1" stop-color="#F1D8A4"/>
+                </linearGradient>
+                <pattern id="tinyDots" width="12" height="12" patternUnits="userSpaceOnUse">
+                  <circle cx="2" cy="2" r="1.1" fill="#D7B773" opacity=".56"/>
+                </pattern>
+              </defs>
+              <rect width="460" height="500" fill="url(#tinyDots)" opacity=".27"/>
+              <g stroke="url(#goldLine)" stroke-width="1.5">
+                <path d="M230 24 287 137 414 153 321 242 343 370 230 310 117 370 139 242 46 153 173 137 230 24Z"/>
+                <path d="M230 76 272 158 365 170 298 235 315 328 230 284 145 328 162 235 95 170 188 158 230 76Z"/>
+                <path d="M230 24V310M46 153 343 370M414 153 117 370M117 370 287 137M343 370 173 137"/>
+                <path d="M230 76 365 170 315 328 145 328 95 170 230 76Z"/>
+                <path d="M173 137 298 235 162 235 287 137M139 242 315 242 230 310 230 24"/>
+              </g>
+              <circle cx="230" cy="242" r="68" stroke="#F0D8A5" stroke-width="1.4"/>
+              <circle cx="230" cy="242" r="42" stroke="#F0D8A5" stroke-width="1.2"/>
+              <path d="M230 188 246 225 284 242 246 259 230 296 214 259 176 242 214 225 230 188Z" fill="#D9B774" fill-opacity=".16" stroke="#F5E3BE" stroke-width="1.5"/>
+              <circle cx="230" cy="242" r="8" fill="#F0D8A5"/>
+            </svg>
+            <div class="visual-caption"><span>01 / 06</span><span>THE LANGUAGE OF FORM</span></div>
+          </div>
+          <div class="floating-note note-top"><span class="note-icon">✳</span><span><b>DINOv2</b><small>Visual intelligence</small></span></div>
+          <div class="floating-note note-bottom"><span class="note-score">60:40</span><span><b>Global + local</b><small>Similarity model</small></span></div>
+          <div class="visual-corner-label">MIRATH / 01</div>
+        </div>
+      </div>
+
+      <div class="hero-bottom page-shell">
+        <span data-i18n="heroBottom">A research tool for a connected cultural heritage</span>
+        <div class="hero-bottom-rule"></div>
+        <span class="hero-bottom-index">EST. INQUIRY · 2026</span>
+      </div>
+    </section>
+
+    <section class="trust-strip" aria-label="Research platform highlights">
+      <div class="trust-strip-inner page-shell">
+        <div class="trust-item"><strong>06</strong><span data-i18n="trustMuseums">Museum collections</span></div>
+        <div class="trust-divider"></div>
+        <div class="trust-item"><strong>60<span>%</span></strong><span data-i18n="trustGlobal">Global visual features</span></div>
+        <div class="trust-divider"></div>
+        <div class="trust-item"><strong>40<span>%</span></strong><span data-i18n="trustLocal">Local visual features</span></div>
+        <div class="trust-divider"></div>
+        <div class="trust-item trust-engine"><span class="engine-mark">✳</span><span><b>DINOv2</b><small data-i18n="trustEngine">Vision transformer engine</small></span></div>
+      </div>
+    </section>
+
+
+    <section class="heritage-showcase" id="heritage">
+      <div class="page-shell">
+        <div class="showcase-header">
+          <div>
+            <div class="eyebrow eyebrow-light"><span class="eyebrow-number">✦</span><span data-i18n="showcaseEyebrow">A VISUAL JOURNEY THROUGH TIME</span></div>
+            <h2 data-i18n-html="showcaseTitle">Art that carries<br><em>the memory of centuries.</em></h2>
+          </div>
+          <p data-i18n="showcaseDescription">From luminous manuscript pages to the extraordinary craft of ancient Egypt, explore the visual richness of historic collections.</p>
+        </div>
+
+        <div class="heritage-gallery">
+          <a class="heritage-card heritage-card-islamic" href="https://www.metmuseum.org/art/collection/search/455039" target="_blank" rel="noopener noreferrer">
+            <img src="https://collectionapi.metmuseum.org/api/collection/v1/iiif/455039/871837/main-image" alt="Illuminated manuscript page with gold and blue ornament, Ja'far Baisunghuri, Herat, dated 1431–1432" loading="lazy">
+            <div class="heritage-image-shade"></div>
+            <span class="heritage-chip" data-i18n="showcaseIslamicTag">ISLAMIC ART</span>
+            <div class="heritage-card-caption">
+              <span class="heritage-period" data-i18n="showcaseIslamicPeriod">HERAT · 15TH CENTURY</span>
+              <h3 data-i18n="showcaseIslamicTitle">Illuminated manuscript</h3>
+              <span class="heritage-source">THE MET · PUBLIC DOMAIN <b>↗</b></span>
+            </div>
+            <span class="heritage-card-index">01</span>
+          </a>
+
+          <a class="heritage-card heritage-card-egypt" href="https://www.metmuseum.org/art/collection/search/544824" target="_blank" rel="noopener noreferrer">
+            <img src="https://collectionapi.metmuseum.org/api/collection/v1/iiif/544824/1228697/main-image" alt="Ancient Egyptian funerary mask of a woman with painted and gilded cartonnage, New Kingdom" loading="lazy">
+            <div class="heritage-image-shade"></div>
+            <span class="heritage-chip" data-i18n="showcaseEgyptTag">ANCIENT EGYPT</span>
+            <div class="heritage-card-caption">
+              <span class="heritage-period" data-i18n="showcaseEgyptPeriod">NEW KINGDOM · 18TH DYNASTY</span>
+              <h3 data-i18n="showcaseEgyptTitle">Funerary mask of a woman</h3>
+              <span class="heritage-source">THE MET · PUBLIC DOMAIN <b>↗</b></span>
+            </div>
+            <span class="heritage-card-index">02</span>
+          </a>
+
+          <a class="heritage-card heritage-card-statuette" href="https://www.metmuseum.org/art/collection/search/544217" target="_blank" rel="noopener noreferrer">
+            <img src="https://collectionapi.metmuseum.org/api/collection/v1/iiif/544217/1955561/main-image" alt="Painted wooden Egyptian statuette, Middle Kingdom to early New Kingdom" loading="lazy">
+            <div class="heritage-image-shade"></div>
+            <span class="heritage-chip" data-i18n="showcaseEgyptTag">ANCIENT EGYPT</span>
+            <div class="heritage-card-caption">
+              <span class="heritage-period" data-i18n="showcaseStatuettePeriod">MIDDLE KINGDOM · EARLY NEW KINGDOM</span>
+              <h3 data-i18n="showcaseStatuetteTitle">Painted wooden statuette</h3>
+              <span class="heritage-source">THE MET · PUBLIC DOMAIN <b>↗</b></span>
+            </div>
+            <span class="heritage-card-index">03</span>
+          </a>
+        </div>
+        <div class="showcase-footnote">
+          <span data-i18n="showcaseNote">Editorial visual references from The Met's Open Access collection. Ancient Egyptian objects are featured for visual context only; MIRATH's current similarity index remains dedicated to Islamic art.</span>
+          <a href="https://www.metmuseum.org/hubs/open-access" target="_blank" rel="noopener noreferrer" data-i18n="showcasePolicy">ABOUT OPEN ACCESS ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="discover-section section-pad" id="discover">
+      <div class="page-shell">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-number">01</span><span data-i18n="discoverEyebrow">THE VISUAL DISCOVERY STUDIO</span></div>
+            <h2 data-i18n-html="discoverTitle">Find the <em>connections.</em></h2>
+          </div>
+          <p data-i18n="discoverDescription">Upload an artwork image. MIRATH reads its visual features and ranks related objects from six museum collections.</p>
+        </div>
+
+        <div class="studio-shell">
+          <div class="studio-topline">
+            <div class="studio-title"><span class="studio-live-dot"></span><span data-i18n="studioTitle">VISUAL SEARCH WORKSPACE</span></div>
+            <div class="studio-topline-right"><span class="studio-model">DINOv2 / ViT-B-14</span><span class="studio-version">ENGINE 1.0</span></div>
+          </div>
+
+          <div class="studio-content">
+            <div class="upload-column">
+              <div class="field-heading"><span data-i18n="uploadHeading">01 — Add a reference image</span><span class="field-optional" data-i18n="uploadOptional">JPG · PNG · WEBP</span></div>
+              <input id="file-input" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+              <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Choose an artwork image">
+                <div class="dropzone-content" id="dropzone-content">
+                  <div class="upload-icon">
+                    <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M24 31V8m0 0-8 8m8-8 8 8M9 29v10a3 3 0 0 0 3 3h24a3 3 0 0 0 3-3V29" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </div>
+                  <strong data-i18n="dropTitle">Drop your artwork here</strong>
+                  <span data-i18n="dropOr">or <u>browse files</u> from your device</span>
+                  <small data-i18n="dropHint">Maximum file size: 12 MB</small>
+                </div>
+                <div class="image-preview" id="image-preview" hidden>
+                  <img id="preview-image" alt="Selected reference artwork">
+                  <div class="preview-overlay"><span id="preview-name"></span><button id="remove-image" type="button" aria-label="Remove selected image">×</button></div>
+                </div>
+              </div>
+
+              <div class="upload-security"><span class="lock-icon">◈</span><span data-i18n="uploadPrivacy">Your image is processed for this search and is not added to the museum index.</span></div>
+
+              <div class="index-status-card" id="index-status-card">
+                <div class="index-status-icon" id="index-status-icon">✳</div>
+                <div class="index-status-copy">
+                  <strong id="index-status-title" data-i18n="indexChecking">Checking search engine…</strong>
+                  <span id="index-status-message" data-i18n="indexCheckingText">Connecting to the collection index.</span>
+                </div>
+                <span class="status-pill" id="index-status-pill">…</span>
+                <div class="index-progress" id="index-progress" hidden><span id="index-progress-bar"></span></div>
+              </div>
+              <button class="prepare-index-button" id="prepare-index-button" type="button" hidden><span data-i18n="prepareButton">Prepare the search collection</span><span aria-hidden="true">↗</span></button>
+            </div>
+
+            <div class="settings-column">
+              <div class="field-heading"><span data-i18n="settingsHeading">02 — Shape your search</span><span class="field-optional" data-i18n="settingsOptional">OPTIONAL FILTERS</span></div>
+              <div class="filter-block">
+                <div class="filter-label-row"><span data-i18n="museumFilter">Search across museums</span><button id="select-all-museums" type="button" data-i18n="selectAll">Select all</button></div>
+                <div class="museum-options" id="museum-options">
+                  <div class="museum-loading"><span class="mini-spinner"></span><span data-i18n="museumLoading">Museum sources will appear when the index is ready.</span></div>
+                </div>
+              </div>
+              <div class="filter-divider"></div>
+              <div class="result-count-control">
+                <div class="filter-label-row"><label for="top-k" data-i18n="resultCount">Number of visual matches</label><output id="top-k-value">24</output></div>
+                <input type="range" id="top-k" min="6" max="60" step="6" value="24">
+                <div class="range-labels"><span data-i18n="rangeFocused">Focused</span><span data-i18n="rangeExpanded">Explore further</span></div>
+              </div>
+              <div class="search-note">
+                <span class="sparkle">✦</span>
+                <p data-i18n="searchNote">A combined score balances the overall composition with local visual details. You can refine the museum selection before searching.</p>
+              </div>
+              <button class="search-button" id="search-button" type="button" disabled><span data-i18n="searchButton">Find visual connections</span><span class="search-button-icon" aria-hidden="true">↗</span></button>
+              <p class="search-shortcut" data-i18n="searchFootnote">Your search compares the image with every usable feature vector in the prepared index.</p>
+            </div>
+          </div>
+
+          <div class="search-running" id="search-running" hidden>
+            <div class="running-orbit"><span></span><i></i></div>
+            <div><strong data-i18n="searchRunningTitle">Reading the visual language…</strong><span data-i18n="searchRunningText">DINOv2 is comparing global composition and local details across the collection.</span></div>
+          </div>
+          <div class="search-error" id="search-error" role="alert" hidden></div>
+        </div>
+
+        <section class="results-section" id="results-section" hidden>
+          <div class="results-heading">
+            <div>
+              <div class="eyebrow"><span class="eyebrow-number">02</span><span data-i18n="resultsEyebrow">YOUR DISCOVERY</span></div>
+              <h2 data-i18n-html="resultsTitle">Visual <em>matches.</em></h2>
+              <p id="results-summary" class="results-summary"></p>
+            </div>
+            <button class="export-button" id="export-button" type="button"><span aria-hidden="true">↓</span><span data-i18n="exportButton">Export results</span></button>
+          </div>
+          <div class="results-meta-bar">
+            <span id="result-count-label"></span>
+            <span id="results-method-label" data-i18n="resultsMethod">Ranked by 60% global + 40% local similarity</span>
+          </div>
+          <div class="results-grid" id="results-grid"></div>
+          <p class="results-disclaimer" data-i18n="resultsDisclaimer">Similarity scores are ranking values, not probabilities. Visual resemblance does not prove common authorship, workshop or historical origin.</p>
+        </section>
+      </div>
+    </section>
+
+    <section class="approach-section section-pad" id="approach">
+      <div class="page-shell">
+        <div class="section-heading section-heading-approach">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-number">03</span><span data-i18n="approachEyebrow">BEHIND THE INTELLIGENCE</span></div>
+            <h2 data-i18n-html="approachTitle">More than a visual <em>look-alike.</em></h2>
+          </div>
+          <p data-i18n="approachDescription">The search is designed to surface visual relationships for researchers and curious minds — while leaving historical interpretation where it belongs: with evidence and expertise.</p>
+        </div>
+
+        <div class="method-grid">
+          <article class="method-card method-card-dark">
+            <div class="method-card-top"><span>01 / OVERALL</span><span class="method-symbol">◉</span></div>
+            <div class="method-illustration global-illustration"><span class="global-shape shape-one"></span><span class="global-shape shape-two"></span><span class="global-shape shape-three"></span></div>
+            <div class="method-weight">60<span>%</span></div>
+            <h3 data-i18n="globalTitle">Global composition</h3>
+            <p data-i18n="globalDescription">Compares the broad visual identity of an object — its overall arrangement, structure and visual character.</p>
+          </article>
+          <article class="method-card method-card-light">
+            <div class="method-card-top"><span>02 / DETAIL</span><span class="method-symbol">✣</span></div>
+            <div class="method-illustration local-illustration"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+            <div class="method-weight">40<span>%</span></div>
+            <h3 data-i18n="localTitle">Local visual detail</h3>
+            <p data-i18n="localDescription">Examines relationships between smaller image regions, helping surface shared details beyond the overall silhouette.</p>
+          </article>
+          <article class="method-card method-card-accent">
+            <div class="method-card-top"><span>03 / RANKING</span><span class="method-symbol">↗</span></div>
+            <div class="method-illustration ranking-illustration"><div class="rank-line"><i></i><b></b><em>01</em></div><div class="rank-line"><i></i><b></b><em>02</em></div><div class="rank-line"><i></i><b></b><em>03</em></div><div class="rank-line"><i></i><b></b><em>04</em></div></div>
+            <div class="method-weight method-weight-word">DINO<span>v2</span></div>
+            <h3 data-i18n="rankTitle">Research-led ranking</h3>
+            <p data-i18n="rankDescription">A vision transformer creates the image representations. The system ranks candidate records for further expert examination.</p>
+          </article>
+        </div>
+        <div class="method-caveat"><span>!</span><p data-i18n="methodCaveat">MIRATH identifies visual similarity, not historical influence. Similarity is a starting point for research — not a conclusion about date, provenance, authorship or cultural transmission.</p></div>
+      </div>
+    </section>
+
+    <section class="collections-section section-pad" id="collections">
+      <div class="page-shell">
+        <div class="collections-top">
+          <div>
+            <div class="eyebrow eyebrow-light"><span class="eyebrow-number">04</span><span data-i18n="collectionsEyebrow">A SHARED DIGITAL HERITAGE</span></div>
+            <h2 data-i18n-html="collectionsTitle">Six collections.<br><em>Infinite connections.</em></h2>
+          </div>
+          <p data-i18n="collectionsDescription">MIRATH brings together Islamic-art records and available images from six leading museum collections. Each result links back to its institution's original record.</p>
+        </div>
+        <div class="museum-grid">
+          <div class="museum-card"><span class="museum-number">01</span><span class="museum-name">The Metropolitan<br>Museum of Art</span><span class="museum-arrow">↗</span></div>
+          <div class="museum-card"><span class="museum-number">02</span><span class="museum-name">Art Institute<br>of Chicago</span><span class="museum-arrow">↗</span></div>
+          <div class="museum-card"><span class="museum-number">03</span><span class="museum-name">Cleveland Museum<br>of Art</span><span class="museum-arrow">↗</span></div>
+          <div class="museum-card"><span class="museum-number">04</span><span class="museum-name">Smithsonian<br>Open Access</span><span class="museum-arrow">↗</span></div>
+          <div class="museum-card"><span class="museum-number">05</span><span class="museum-name">Harvard<br>Art Museums</span><span class="museum-arrow">↗</span></div>
+          <div class="museum-card"><span class="museum-number">06</span><span class="museum-name">Rijksmuseum</span><span class="museum-arrow">↗</span></div>
+        </div>
+        <div class="collections-foot"><span data-i18n="collectionsFoot">Coverage depends on records and images made available by each institution.</span><span>OPEN ACCESS · MUSEUM DATA</span></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="page-shell footer-main">
+      <a class="brand brand-footer" href="#top">
+        <span class="brand-symbol" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M24 3.5 29.4 14l11.1-3.1L37.4 22 46 29l-11 3-2.1 11.2L24 35.5l-8.9 7.7L13 32l-11-3 8.6-7-3.1-11.1L18.6 14 24 3.5Z" stroke="currentColor" stroke-width="1.6"/><circle cx="24" cy="24" r="4.2" fill="currentColor"/></svg></span>
+        <span class="brand-copy"><strong>MIRATH</strong><small>ISLAMIC ART INTELLIGENCE</small></span>
+      </a>
+      <p data-i18n="footerLine">A new perspective on the visual heritage of the Islamic world.</p>
+      <a class="back-top" href="#top"><span data-i18n="backTop">Back to top</span><span>↑</span></a>
+    </div>
+    <div class="page-shell footer-bottom"><span>© 2026 MIRATH · RESEARCH & DISCOVERY</span><span data-i18n="footerNote">Built to support inquiry, not replace scholarly judgement.</span></div>
+  </footer>
+
+  <script src="/assets/app.js" defer></script>
+</body>
+</html>

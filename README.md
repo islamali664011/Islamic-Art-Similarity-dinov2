@@ -1,18 +1,22 @@
-# Islamic Art Visual Similarity Search
+# MIRATH — Islamic Art Visual Intelligence
 
-An AI-assisted visual-similarity research application for Islamic artworks from six museum collection sources. The original research notebook is preserved in notebooks/MAC_DINOv2_Islamic_Only_6_Museums_Kaggle.ipynb.
+MIRATH is a visual-discovery platform for Islamic art. It helps researchers explore visual relationships between objects represented in six museum collections.
 
-## Application foundation
+The repository keeps the original Kaggle research notebook and Streamlit application, and adds a separate production-oriented web application with a custom responsive interface and a FastAPI backend.
 
-- Streamlit interface for uploading a query artwork image.
-- Pretrained DINOv2 ViT-B/14 feature extraction.
-- Global and 4×4 pooled-local visual representations.
-- Notebook ranking formula: 60% global cosine similarity + 40% symmetric local similarity.
-- Ranked results table, museum filter, museum-record links, and CSV export.
+## What the web application does
 
-The interface searches a prebuilt feature index. It does not re-download museum images or rebuild all feature vectors each time a visitor opens the app.
+- Accepts a reference artwork image (JPG, PNG or WebP).
+- Uses the existing DINOv2 ViT-B/14 visual engine.
+- Compares global image representation (60%) with symmetric local-region similarity (40%).
+- Ranks usable indexed Islamic-art records from six museum sources.
+- Filters results by museum and exports the displayed matches to CSV.
+- Links each result to its original museum record when a record URL is available.
+- Supports English and Arabic interface layouts.
 
-## Museum sources in the research notebook
+The similarity scores are ranking values, not probabilities. They do not establish shared authorship, workshop, template, provenance or historical influence.
+
+## Museum sources
 
 1. The Metropolitan Museum of Art
 2. Art Institute of Chicago
@@ -21,41 +25,99 @@ The interface searches a prebuilt feature index. It does not re-download museum 
 5. Harvard Art Museums
 6. Rijksmuseum
 
-## Required search index
+Coverage depends on records, classifications and images made available by each institution and by the collection APIs used in the research notebook.
 
-Prepare the index using the Kaggle research notebook, then package it with:
+## Architecture
 
-```bash
-python scripts/package_index.py --source /kaggle/working/MAC_DINOv2_Islamic_Only --output ./data/index
+```text
+webapp/
+  main.py                 FastAPI routes and DINOv2 search orchestration
+  index_service.py        Index download, validation and extraction
+  static/
+    index.html            Responsive bilingual interface
+    styles.css            Visual design system and responsive layouts
+    app.js                Upload, filters, search and result interactions
+src/
+  dinov2_engine.py        Existing DINOv2 feature extraction
+  similarity_search.py   Existing 60/40 similarity ranking
+  index_loader.py         Original Streamlit index loader
+app.py                     Original Streamlit application
+notebooks/                 Original Kaggle research notebook
 ```
 
-The output must have this layout:
+The frontend is served by FastAPI from the same application, so the browser communicates with the Python backend through same-origin API endpoints. The DINOv2 model is loaded lazily on the first search and then kept in memory.
+
+## The prepared search index
+
+The web application searches a precomputed index. It does not collect museum records or re-create all image embeddings every time someone visits.
+
+The expected index layout is:
 
 ```text
 data/index/
-├── islamic_museum_metadata.csv
-└── features/
-    ├── <uid>.npz
-    └── ...
+  islamic_museum_metadata.csv
+  features/
+    <uid>.npz
+    ...
 ```
 
-Each feature file contains global_vector and local_vectors, matching the arrays generated in the notebook. The metadata CSV must include uid, museum, title, category, image_url, and object_url. The exporter clears Kaggle-only image_path values because the app does not need the original cached images for DINOv2 global/local search.
+Each feature file contains `global_vector` and `local_vectors`. The original research notebook generates these vectors, and `scripts/package_index.py` packages them into the required layout.
 
-Large generated feature files and museum image caches are not committed to this repository. A public deployment will need the prepared index in storage accessible to the app before searches can run for visitors. The Streamlit interface currently implements the DINOv2 visual-search stage; the notebook's separate OpenCLIP-assisted ornament analysis is retained in the research notebook and is not yet part of the web interface.
+The repository's `data/islamic_art_index.zip` is tracked through Git LFS. The web index service downloads the actual archive from the Git LFS media URL on the first request to prepare the index. The archive is approximately 114 MiB. For deployment, use persistent storage for both the prepared index and the PyTorch model cache so they do not need to be downloaded again after each restart.
 
-## Run locally
+You can override the index archive URL with `ISLAMIC_ART_INDEX_URL`, and set the final index directory with `ISLAMIC_ART_INDEX_DIR`.
+
+## Run the web application locally
+
+Python 3.12 is recommended.
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r web_requirements.txt
+uvicorn webapp.main:app --host 127.0.0.1 --port 8000
+```
+
+Open `http://127.0.0.1:8000`. In the search workspace, choose **Prepare the search collection** once if the index is not already installed. The first search also downloads the pretrained DINOv2 model through PyTorch Hub.
+
+Useful environment variables:
+
+| Variable | Purpose | Default |
+|---|---|---|
+| `ISLAMIC_ART_INDEX_DIR` | Prepared metadata and feature index directory | `~/.cache/mirath/index` |
+| `ISLAMIC_ART_INDEX_URL` | ZIP archive URL | Git LFS media URL for this repository |
+| `MIRATH_CACHE_DIR` | Download and extraction cache | `~/.cache/mirath` |
+| `TORCH_HOME` | PyTorch Hub model cache | PyTorch default |
+| `MIRATH_MAX_UPLOAD_MB` | Maximum uploaded image size | `12` |
+
+The backend health endpoint is `/api/health`. Interactive API documentation is available at `/docs`.
+
+## Docker
+
+```bash
+docker build -t mirath .
+docker run --rm -p 8000:8000 -e PORT=8000 -v mirath-data:/var/data mirath
+```
+
+The included `render.yaml` is a starting point for a Render Docker deployment. It configures a persistent disk for the prepared index and PyTorch model cache. Review the deployment provider's current plan, disk and memory limits before creating the service: DINOv2 inference is computationally heavier than serving a static website.
+
+## Original Streamlit application
+
+The original application remains available and unchanged:
 
 ```bash
 python -m pip install -r requirements.txt
 streamlit run app.py
 ```
 
-On first search, the app downloads the pretrained DINOv2 model through PyTorch Hub. CPU execution is supported but may be slower than GPU execution.
+## Research and interpretation
 
-## Interpretation and coverage
+DINOv2 represents images using a pretrained vision transformer. The ranking combines global cosine similarity and symmetric local-region similarity. This can help surface candidate visual parallels, but interpretation must account for object function, material, date, provenance, workshop context, image quality and the limitations of museum catalogues.
 
-Similarity scores are ranking scores, not probabilities. They do not establish shared authorship, workshop, template, or historical origin. OpenCLIP ornament labels in the notebook are zero-shot suggestions requiring expert review. Search coverage is limited to records returned by the configured museum APIs and images available under their access and rights conditions.
+The research notebook also contains a separate OpenCLIP-assisted ornament-analysis stage. That stage remains in the notebook and is not represented as an active feature of the web search interface.
 
-## Credentials
+## Credentials and data handling
 
-Real Smithsonian and Harvard API keys must never be committed to this public repository. Use private environment variables or the execution platform's secrets manager when running the collection notebook. The deployed DINOv2 search interface reads the prepared index and does not require those museum API keys.
+Museum API keys used by the collection notebook must remain in private environment variables or a secrets manager. Never commit live keys to this public repository.
+
+Uploaded query images are processed in memory for the current search and are not added to the precomputed museum index.
