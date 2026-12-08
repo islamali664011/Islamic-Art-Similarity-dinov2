@@ -1,0 +1,6 @@
+:focus-visible { outline: 2px solid var(--teal-bright); outline-offset: 3px; }
+.no-results { grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; min-height: 150px; padding: 25px; color: #718078; background: #f3f1e9; border: 1px dashed #c9d2c8; font-size: 11px; text-align: center; }
+.result-card:focus-within { outline: 2px solid var(--teal); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}

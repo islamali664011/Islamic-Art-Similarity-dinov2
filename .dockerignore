@@ -1,0 +1,16 @@
+.git
+.github
+.kaggle
+__pycache__
+*.py[cod]
+.venv
+venv
+env
+.streamlit
+notebooks
+*.ipynb
+*.csv
+*.npz
+*.pt
+*.pth
+data/islamic_art_index.zip

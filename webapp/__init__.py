@@ -1,0 +1,1 @@
+"""MIRATH web application package."""
